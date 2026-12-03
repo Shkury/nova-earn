@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080D20">
-
 <title>NOVA EARN</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -23,6 +22,7 @@ body {
   font-family: Arial, sans-serif;
   min-height: 100vh;
   text-align: center;
+  padding-bottom: 85px;
 }
 
 header {
@@ -105,7 +105,7 @@ header {
 footer {
   color: #687B9C;
   font-size: 11px;
-  padding: 25px 0 100px;
+  padding: 25px 0;
 }
 
 nav {
@@ -113,17 +113,121 @@ nav {
   bottom: 0;
   left: 0;
   width: 100%;
-  padding: 17px 5px;
+  padding: 16px 5px;
   background: #111A31;
   display: flex;
   justify-content: space-around;
   color: #9BAAC5;
   font-size: 13px;
+  z-index: 10;
 }
 
 nav span {
   cursor: pointer;
+  padding: 5px;
 }
+
+nav span.active {
+  color: #38D9FF;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.tasks-heading {
+  margin: 25px 15px 10px;
+  color: #38D9FF;
+  font-size: 23px;
+}
+
+.task-subtitle {
+  color: #8B9BB8;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.task-card {
+  background: #111A31;
+  border: 1px solid #263858;
+  border-radius: 15px;
+  margin: 14px 15px;
+  padding: 17px;
+  text-align: left;
+}
+
+.task-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.task-description {
+  color: #8B9BB8;
+  font-size: 12px;
+  margin-bottom: 13px;
+}
+
+.task-progress {
+  height: 7px;
+  background: #263858;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.task-progress div {
+  height: 100%;
+  background: linear-gradient(90deg, #28D9FF, #7865FF);
+}
+
+.task-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.task-reward {
+  color: #38D9FF;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.task-button {
+  background: #168DFF;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.task-button:disabled {
+  background: #263858;
+  color: #8B9BB8;
+  cursor: default;
+}
+
+.profile-card {
+  background: #111A31;
+  border: 1px solid #263858;
+  border-radius: 15px;
+  margin: 25px 15px;
+  padding: 22px;
+}
+
+.profile-card p {
+  color: #8B9BB8;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
 </style>
 </head>
 
@@ -131,124 +235,419 @@ nav span {
 
 <header>✦ NOVA EARN</header>
 
-<section class="balance">
-  <p>YOUR TOTAL POINTS</p>
-  <div id="points">0</div>
+<!-- HOME PAGE -->
+<section id="homePage" class="page active">
+
+  <section class="balance">
+    <p>YOUR TOTAL POINTS</p>
+    <div id="points">0</div>
+  </section>
+
+  <div class="tap-area" id="tapButton">
+    <span>⚡</span>
+  </div>
+
+  <h3>TAP TO EARN</h3>
+
+  <p style="color:#8292AE;font-size:12px;margin-top:8px;">
+    Tap the Nova energy core!
+  </p>
+
+  <section class="energy">
+    <div class="energy-info">
+      <span>⚡ Energy</span>
+      <span id="energyText">1000 / 1000</span>
+    </div>
+
+    <div class="bar">
+      <div id="energyBar"></div>
+    </div>
+  </section>
+
 </section>
 
-<div class="tap-area" id="tapButton">
-  <span>⚡</span>
-</div>
+<!-- DAILY TASKS PAGE -->
+<section id="tasksPage" class="page">
 
-<h3>TAP TO EARN</h3>
+  <h2 class="tasks-heading">🎯 DAILY TASKS</h2>
 
-<p style="color:#8292AE;font-size:12px;margin-top:8px;">
-Tap the Nova energy core!
-</p>
+  <p class="task-subtitle">
+    Complete missions and collect demo points!
+  </p>
 
-<section class="energy">
-  <div class="energy-info">
-    <span>⚡ Energy</span>
-    <span id="energyText">1000 / 1000</span>
+  <div id="tasksList"></div>
+
+</section>
+
+<!-- FRIENDS PAGE -->
+<section id="friendsPage" class="page">
+
+  <h2 class="tasks-heading">👥 FRIENDS</h2>
+
+  <div class="profile-card">
+    <h3>Coming Soon!</h3>
+    <p>Invite friends feature will be added later.</p>
   </div>
 
-  <div class="bar">
-    <div id="energyBar"></div>
+</section>
+
+<!-- PROFILE PAGE -->
+<section id="profilePage" class="page">
+
+  <h2 class="tasks-heading">👤 PROFILE</h2>
+
+  <div class="profile-card">
+    <h3>Nova Earn Player</h3>
+    <p>Your total points:</p>
+    <h2 id="profilePoints" style="color:#38D9FF;margin-top:10px;">0</h2>
+    <p>Account: Demo Player</p>
   </div>
+
 </section>
 
 <footer>
-NOVA EARN • DEMO GAME POINTS
+  NOVA EARN • DEMO GAME POINTS
 </footer>
 
 <nav>
-  <span>🏠 Home</span>
-  <span>🎯 Tasks</span>
-  <span>👥 Friends</span>
-  <span>👤 Profile</span>
+  <span class="active" data-page="homePage">🏠 Home</span>
+  <span data-page="tasksPage">🎯 Tasks</span>
+  <span data-page="friendsPage">👥 Friends</span>
+  <span data-page="profilePage">👤 Profile</span>
 </nav>
 
 <script>
-const tg = window.Telegram.WebApp;
-tg.ready();
-tg.expand();
 
+// TELEGRAM
+const tg = window.Telegram?.WebApp;
+
+if (tg) {
+  tg.ready();
+  tg.expand();
+}
+
+// GAME SETTINGS
 const maxEnergy = 1000;
 const rechargeInterval = 2000;
 
-let points = Number(localStorage.getItem("nova_points")) || 0;
+// LOAD SAVED POINTS
+let points = Math.max(
+  0,
+  Number(localStorage.getItem("nova_points")) || 0
+);
 
+// LOAD SAVED ENERGY
 let savedEnergy = localStorage.getItem("nova_energy");
+
 let energy = savedEnergy === null
   ? maxEnergy
   : Math.min(maxEnergy, Math.max(0, Number(savedEnergy) || 0));
 
-let lastTime = Number(localStorage.getItem("nova_time")) || Date.now();
+let lastTime =
+  Number(localStorage.getItem("nova_time")) || Date.now();
 
-// Restore energy earned while app was closed
-function restoreEnergy() {
-  const now = Date.now();
-  const elapsed = Math.max(0, now - lastTime);
-  const restored = Math.floor(elapsed / rechargeInterval);
+// DAILY DATA
+function getToday() {
+  const d = new Date();
 
-  energy = Math.min(maxEnergy, energy + restored);
-  lastTime = now;
-
-  saveGame();
+  return d.getFullYear() + "-" +
+    String(d.getMonth() + 1).padStart(2, "0") + "-" +
+    String(d.getDate()).padStart(2, "0");
 }
 
+function loadDailyData() {
+  let data;
+
+  try {
+    data = JSON.parse(localStorage.getItem("nova_daily"));
+  } catch (e) {
+    data = null;
+  }
+
+  if (!data || data.date !== getToday()) {
+    return {
+      date: getToday(),
+      taps: 0,
+      earned: 0,
+      claimed: {
+        daily: false,
+        taps: false,
+        points: false
+      }
+    };
+  }
+
+  return data;
+}
+
+let daily = loadDailyData();
+
+// ELEMENTS
 const pointsEl = document.getElementById("points");
 const energyEl = document.getElementById("energyText");
 const energyBar = document.getElementById("energyBar");
 
+// SAVE GAME
 function saveGame() {
   localStorage.setItem("nova_points", points);
   localStorage.setItem("nova_energy", energy);
   localStorage.setItem("nova_time", lastTime);
+  localStorage.setItem("nova_daily", JSON.stringify(daily));
 }
 
+// UPDATE DISPLAY
 function updateDisplay() {
   pointsEl.textContent = points.toLocaleString();
-  energyEl.textContent = energy + " / " + maxEnergy;
+
+  energyEl.textContent =
+    energy + " / " + maxEnergy;
+
   energyBar.style.width =
     (energy / maxEnergy * 100) + "%";
+
+  document.getElementById("profilePoints").textContent =
+    points.toLocaleString();
 }
 
-// Tap to earn
+// RESTORE ENERGY
+function restoreEnergy() {
+  const now = Date.now();
+
+  const elapsed = Math.max(0, now - lastTime);
+
+  const restored = Math.floor(elapsed / rechargeInterval);
+
+  energy = Math.min(maxEnergy, energy + restored);
+
+  if (energy >= maxEnergy) {
+    lastTime = now;
+  } else {
+    lastTime += restored * rechargeInterval;
+  }
+
+  saveGame();
+}
+
+// TAP TO EARN
 document.getElementById("tapButton").addEventListener("click", () => {
-  if (energy < 1) return;
+
+  if (energy < 1) {
+    alert("Energy finished! Please wait for recharge.");
+    return;
+  }
 
   points++;
   energy--;
+
+  daily.taps++;
+  daily.earned++;
 
   saveGame();
   updateDisplay();
 });
 
-// Recharge energy
+// ENERGY RECHARGE
 setInterval(() => {
+
   if (energy < maxEnergy) {
+
     energy = Math.min(maxEnergy, energy + 1);
-    lastTime = Date.now();
+
+    if (energy >= maxEnergy) {
+      lastTime = Date.now();
+    }
 
     saveGame();
     updateDisplay();
   }
+
 }, rechargeInterval);
 
-// Save when app is hidden
+// DAILY TASKS
+const taskDefinitions = [
+  {
+    id: "daily",
+    title: "🎁 Daily Login",
+    description: "Claim your daily login reward.",
+    target: 1,
+    reward: 20
+  },
+  {
+    id: "taps",
+    title: "⚡ Tap Master",
+    description: "Complete 100 taps today.",
+    target: 100,
+    reward: 50
+  },
+  {
+    id: "points",
+    title: "⭐ Point Collector",
+    description: "Earn 50 points through tapping today.",
+    target: 50,
+    reward: 25
+  }
+];
+
+function getProgress(task) {
+
+  if (task.id === "daily") return 1;
+
+  if (task.id === "taps") {
+    return Math.min(daily.taps, task.target);
+  }
+
+  if (task.id === "points") {
+    return Math.min(daily.earned, task.target);
+  }
+
+  return 0;
+}
+
+// RENDER TASKS
+function renderTasks() {
+
+  // Check for a new day
+  if (daily.date !== getToday()) {
+    daily = loadDailyData();
+    saveGame();
+  }
+
+  const list = document.getElementById("tasksList");
+
+  list.innerHTML = "";
+
+  taskDefinitions.forEach(task => {
+
+    const progress = getProgress(task);
+
+    const completed = progress >= task.target;
+
+    const claimed = daily.claimed[task.id];
+
+    const percentage =
+      (progress / task.target) * 100;
+
+    const card = document.createElement("div");
+
+    card.className = "task-card";
+
+    card.innerHTML = `
+      <div class="task-title">${task.title}</div>
+
+      <div class="task-description">
+        ${task.description}
+      </div>
+
+      <div class="task-progress">
+        <div style="width:${percentage}%"></div>
+      </div>
+
+      <div class="task-bottom">
+
+        <span class="task-reward">
+          🎁 +${task.reward} Points
+        </span>
+
+        <button
+          class="task-button"
+          ${claimed || !completed ? "disabled" : ""}
+        >
+          ${
+            claimed
+              ? "Claimed ✓"
+              : completed
+                ? "Claim"
+                : progress + " / " + task.target
+          }
+        </button>
+
+      </div>
+    `;
+
+    const button = card.querySelector("button");
+
+    button.addEventListener("click", () => {
+      claimTask(task.id);
+    });
+
+    list.appendChild(card);
+
+  });
+
+}
+
+// CLAIM REWARD
+function claimTask(taskId) {
+
+  const task = taskDefinitions.find(t => t.id === taskId);
+
+  if (!task) return;
+
+  if (daily.claimed[taskId]) return;
+
+  const progress = getProgress(task);
+
+  if (progress < task.target) return;
+
+  daily.claimed[taskId] = true;
+
+  points += task.reward;
+
+  saveGame();
+  updateDisplay();
+  renderTasks();
+
+  alert("Congratulations! +" + task.reward + " demo points added!");
+}
+
+// NAVIGATION
+const navItems = document.querySelectorAll("nav span");
+
+navItems.forEach(item => {
+
+  item.addEventListener("click", () => {
+
+    const pageId = item.dataset.page;
+
+    document.querySelectorAll(".page").forEach(page => {
+      page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    navItems.forEach(nav => {
+      nav.classList.remove("active");
+    });
+
+    item.classList.add("active");
+
+    if (pageId === "tasksPage") {
+      renderTasks();
+    }
+
+    updateDisplay();
+
+  });
+
+});
+
+// CHECK WHEN APP IS HIDDEN OR OPENED
 document.addEventListener("visibilitychange", () => {
+
   if (document.hidden) {
     saveGame();
   } else {
     restoreEnergy();
+    renderTasks();
     updateDisplay();
   }
+
 });
 
-// Start game
+// START GAME
 restoreEnergy();
 updateDisplay();
+renderTasks();
 
 </script>
 
