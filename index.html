@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080D20">
+<title>NOVA EARN</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080D20;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  text-align: center;
+}
+
+header {
+  padding: 25px 15px;
+  color: #38D9FF;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.balance {
+  margin-top: 25px;
+}
+
+.balance p {
+  color: #8B9BB8;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+#points {
+  font-size: 43px;
+  font-weight: bold;
+  margin-top: 10px;
+  color: #38D9FF;
+}
+
+.tap-area {
+  margin: 55px auto 35px;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #244D80, #101B3A);
+  border: 4px solid #38D9FF;
+  box-shadow: 0 0 35px #168DFF70;
+  cursor: pointer;
+  user-select: none;
+  transition: transform .1s;
+}
+
+.tap-area:active {
+  transform: scale(.94);
+}
+
+.tap-area span {
+  font-size: 65px;
+}
+
+.energy {
+  width: 80%;
+  margin: 20px auto;
+}
+
+.energy-info {
+  display: flex;
+  justify-content: space-between;
+  color: #AAB8D0;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.bar {
+  height: 10px;
+  background: #202D48;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#energyBar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #28D9FF, #7865FF);
+  transition: width .2s;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  padding: 17px;
+  background: #111A31;
+  display: flex;
+  justify-content: space-around;
+  color: #9BAAC5;
+  font-size: 13px;
+}
+
+nav span {
+  cursor: pointer;
+}
+
+footer {
+  color: #687B9C;
+  font-size: 11px;
+  padding: 25px 0 100px;
+}
+</style>
+</head>
+
+<body>
+
+<header>✦ NOVA EARN</header>
+
+<section class="balance">
+  <p>YOUR TOTAL POINTS</p>
+  <div id="points">0</div>
+</section>
+
+<div class="tap-area" id="tapButton">
+  <span>⚡</span>
+</div>
+
+<h3>TAP TO EARN</h3>
+<p style="color:#8292AE;font-size:12px;margin-top:8px;">
+  Tap the Nova energy core!
+</p>
+
+<section class="energy">
+  <div class="energy-info">
+    <span>⚡ Energy</span>
+    <span id="energyText">1000 / 1000</span>
+  </div>
+  <div class="bar">
+    <div id="energyBar"></div>
+  </div>
+</section>
+
+<footer>
+  NOVA EARN • DEMO GAME POINTS
+</footer>
+
+<nav>
+  <span>🏠 Home</span>
+  <span>🎯 Tasks</span>
+  <span>👥 Friends</span>
+  <span>👤 Profile</span>
+</nav>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+let points = 0;
+let energy = 1000;
+const maxEnergy = 1000;
+
+const pointsEl = document.getElementById("points");
+const energyEl = document.getElementById("energyText");
+const energyBar = document.getElementById("energyBar");
+
+document.getElementById("tapButton").addEventListener("click", () => {
+  if (energy < 1) return;
+
+  points++;
+  energy--;
+
+  pointsEl.textContent = points.toLocaleString();
+  energyEl.textContent = energy + " / " + maxEnergy;
+  energyBar.style.width = (energy / maxEnergy * 100) + "%";
+});
+
+setInterval(() => {
+  if (energy < maxEnergy) {
+    energy = Math.min(maxEnergy, energy + 1);
+    energyEl.textContent = energy + " / " + maxEnergy;
+    energyBar.style.width = (energy / maxEnergy * 100) + "%";
+  }
+}, 2000);
+</script>
+
+</body>
+</html>
