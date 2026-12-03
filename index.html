@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080D20">
+
 <title>NOVA EARN</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -62,6 +63,7 @@ header {
   box-shadow: 0 0 35px #168DFF70;
   cursor: pointer;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
   transition: transform .1s;
 }
 
@@ -100,11 +102,18 @@ header {
   transition: width .2s;
 }
 
+footer {
+  color: #687B9C;
+  font-size: 11px;
+  padding: 25px 0 100px;
+}
+
 nav {
   position: fixed;
   bottom: 0;
+  left: 0;
   width: 100%;
-  padding: 17px;
+  padding: 17px 5px;
   background: #111A31;
   display: flex;
   justify-content: space-around;
@@ -114,12 +123,6 @@ nav {
 
 nav span {
   cursor: pointer;
-}
-
-footer {
-  color: #687B9C;
-  font-size: 11px;
-  padding: 25px 0 100px;
 }
 </style>
 </head>
@@ -138,8 +141,9 @@ footer {
 </div>
 
 <h3>TAP TO EARN</h3>
+
 <p style="color:#8292AE;font-size:12px;margin-top:8px;">
-  Tap the Nova energy core!
+Tap the Nova energy core!
 </p>
 
 <section class="energy">
@@ -147,13 +151,14 @@ footer {
     <span>⚡ Energy</span>
     <span id="energyText">1000 / 1000</span>
   </div>
+
   <div class="bar">
     <div id="energyBar"></div>
   </div>
 </section>
 
 <footer>
-  NOVA EARN • DEMO GAME POINTS
+NOVA EARN • DEMO GAME POINTS
 </footer>
 
 <nav>
@@ -168,32 +173,83 @@ const tg = window.Telegram.WebApp;
 tg.ready();
 tg.expand();
 
-let points = 0;
-let energy = 1000;
 const maxEnergy = 1000;
+const rechargeInterval = 2000;
+
+let points = Number(localStorage.getItem("nova_points")) || 0;
+
+let savedEnergy = localStorage.getItem("nova_energy");
+let energy = savedEnergy === null
+  ? maxEnergy
+  : Math.min(maxEnergy, Math.max(0, Number(savedEnergy) || 0));
+
+let lastTime = Number(localStorage.getItem("nova_time")) || Date.now();
+
+// Restore energy earned while app was closed
+function restoreEnergy() {
+  const now = Date.now();
+  const elapsed = Math.max(0, now - lastTime);
+  const restored = Math.floor(elapsed / rechargeInterval);
+
+  energy = Math.min(maxEnergy, energy + restored);
+  lastTime = now;
+
+  saveGame();
+}
 
 const pointsEl = document.getElementById("points");
 const energyEl = document.getElementById("energyText");
 const energyBar = document.getElementById("energyBar");
 
+function saveGame() {
+  localStorage.setItem("nova_points", points);
+  localStorage.setItem("nova_energy", energy);
+  localStorage.setItem("nova_time", lastTime);
+}
+
+function updateDisplay() {
+  pointsEl.textContent = points.toLocaleString();
+  energyEl.textContent = energy + " / " + maxEnergy;
+  energyBar.style.width =
+    (energy / maxEnergy * 100) + "%";
+}
+
+// Tap to earn
 document.getElementById("tapButton").addEventListener("click", () => {
   if (energy < 1) return;
 
   points++;
   energy--;
 
-  pointsEl.textContent = points.toLocaleString();
-  energyEl.textContent = energy + " / " + maxEnergy;
-  energyBar.style.width = (energy / maxEnergy * 100) + "%";
+  saveGame();
+  updateDisplay();
 });
 
+// Recharge energy
 setInterval(() => {
   if (energy < maxEnergy) {
     energy = Math.min(maxEnergy, energy + 1);
-    energyEl.textContent = energy + " / " + maxEnergy;
-    energyBar.style.width = (energy / maxEnergy * 100) + "%";
+    lastTime = Date.now();
+
+    saveGame();
+    updateDisplay();
   }
-}, 2000);
+}, rechargeInterval);
+
+// Save when app is hidden
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    saveGame();
+  } else {
+    restoreEnergy();
+    updateDisplay();
+  }
+});
+
+// Start game
+restoreEnergy();
+updateDisplay();
+
 </script>
 
 </body>
