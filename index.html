@@ -246,6 +246,142 @@ button:disabled {
   font-size: 12px;
 }
 
+/* LEADERBOARD */
+
+.leader-card {
+  background: #111A31;
+  border: 1px solid #263858;
+  border-radius: 15px;
+  margin: 15px;
+  padding: 18px 12px;
+}
+
+.podium {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 8px;
+  margin: 20px 0 25px;
+}
+
+.podium-player {
+  flex: 1;
+  background: #172744;
+  border: 1px solid #304A70;
+  border-radius: 12px 12px 5px 5px;
+  padding: 12px 4px;
+}
+
+.podium-player.first {
+  padding-top: 25px;
+  border-color: #F5C542;
+}
+
+.podium-player.second {
+  padding-top: 17px;
+}
+
+.podium-player.third {
+  padding-top: 17px;
+}
+
+.podium-medal {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.podium-name {
+  font-size: 12px;
+  font-weight: bold;
+  word-break: break-word;
+}
+
+.podium-score {
+  color: #38D9FF;
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+.podium-rank {
+  color: #AAB8D0;
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+.leader-list {
+  margin-top: 15px;
+}
+
+.leader-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #17233B;
+  border-radius: 10px;
+  padding: 13px 10px;
+  margin: 8px 0;
+  text-align: left;
+}
+
+.leader-rank {
+  color: #38D9FF;
+  font-size: 15px;
+  font-weight: bold;
+  min-width: 27px;
+}
+
+.leader-avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #263F68;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+}
+
+.leader-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.leader-info strong {
+  display: block;
+  font-size: 13px;
+}
+
+.leader-info small {
+  display: block;
+  color: #8B9BB8;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.leader-score {
+  color: #38D9FF;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.my-rank {
+  background: #102E4A;
+  border: 1px solid #38D9FF;
+  border-radius: 12px;
+  margin: 15px;
+  padding: 17px;
+}
+
+.my-rank p {
+  color: #AAB8D0;
+  font-size: 12px;
+}
+
+.my-rank h2 {
+  color: #38D9FF;
+  margin-top: 8px;
+}
+
 .profile-card {
   text-align: center;
   padding: 25px;
@@ -257,17 +393,24 @@ button:disabled {
   font-size: 13px;
 }
 
+.note {
+  color: #8292AE;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 15px;
+}
+
 nav {
   position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
-  padding: 15px 3px;
+  padding: 13px 2px;
   background: #111A31;
   display: flex;
   justify-content: space-around;
   color: #9BAAC5;
-  font-size: 12px;
+  font-size: 11px;
   z-index: 10;
 }
 
@@ -284,13 +427,6 @@ footer {
   color: #687B9C;
   font-size: 11px;
   padding: 25px 0;
-}
-
-.note {
-  color: #8292AE;
-  font-size: 11px;
-  line-height: 1.5;
-  margin: 15px;
 }
 </style>
 </head>
@@ -406,9 +542,44 @@ footer {
   </div>
 
   <p class="note">
-    This is a local demo. Demo invites do not represent
-    verified real users. Real referral tracking requires
-    a secure server and Telegram account verification.
+    Demo invites are not verified real users.
+    Real referral tracking requires a secure backend.
+  </p>
+
+</section>
+
+<!-- LEADERBOARD -->
+<section id="leaderboardPage" class="page">
+
+  <h2 class="tasks-heading">🏆 LEADERBOARD</h2>
+
+  <p class="subtitle">
+    Top players of Nova Earn
+  </p>
+
+  <div class="leader-card">
+
+    <h3 style="color:#38D9FF;">⭐ TOP 3 PLAYERS</h3>
+
+    <div class="podium" id="podium"></div>
+
+    <h3 style="text-align:left;margin:20px 5px 12px;">
+      🏆 TOP 10 RANKING
+    </h3>
+
+    <div class="leader-list" id="leaderList"></div>
+
+  </div>
+
+  <div class="my-rank">
+    <p>YOUR CURRENT DEMO RANK</p>
+    <h2 id="myRank">#--</h2>
+    <p id="myRankPoints">0 Points</p>
+  </div>
+
+  <p class="note">
+    This is a sample leaderboard stored in this browser.
+    It is not a live ranking of other Nova Earn users.
   </p>
 
 </section>
@@ -438,6 +609,13 @@ footer {
       0
     </h2>
 
+    <p>Leaderboard Rank</p>
+
+    <h2 id="profileRank"
+        style="color:#38D9FF;margin-top:10px;">
+      #--
+    </h2>
+
   </div>
 
 </section>
@@ -450,6 +628,7 @@ footer {
   <span class="active" data-page="homePage">🏠 Home</span>
   <span data-page="tasksPage">🎯 Tasks</span>
   <span data-page="friendsPage">👥 Friends</span>
+  <span data-page="leaderboardPage">🏆 Rank</span>
   <span data-page="profilePage">👤 Profile</span>
 </nav>
 
@@ -467,12 +646,13 @@ if (tg) {
 const maxEnergy = 1000;
 const rechargeInterval = 2000;
 
-// LOAD SAVED DATA
+// LOAD POINTS
 let points = Math.max(
   0,
   Number(localStorage.getItem("nova_points")) || 0
 );
 
+// LOAD ENERGY
 let savedEnergy = localStorage.getItem("nova_energy");
 
 let energy = savedEnergy === null
@@ -493,6 +673,7 @@ function getToday() {
 
 // DAILY DATA
 function loadDailyData() {
+
   let data;
 
   try {
@@ -513,6 +694,12 @@ function loadDailyData() {
       }
     };
   }
+
+  data.claimed = data.claimed || {
+    daily: false,
+    taps: false,
+    points: false
+  };
 
   return data;
 }
@@ -546,14 +733,72 @@ let referralPoints = Math.max(
   Number(localStorage.getItem("nova_referral_points")) || 0
 );
 
-// SAVE GAME
+// SAVE
 function saveGame() {
+
   localStorage.setItem("nova_points", points);
   localStorage.setItem("nova_energy", energy);
   localStorage.setItem("nova_time", lastTime);
   localStorage.setItem("nova_daily", JSON.stringify(daily));
   localStorage.setItem("nova_friend_count", friendCount);
   localStorage.setItem("nova_referral_points", referralPoints);
+
+}
+
+// RESTORE ENERGY
+function restoreEnergy() {
+
+  const now = Date.now();
+
+  const elapsed = Math.max(0, now - lastTime);
+
+  const restored = Math.floor(elapsed / rechargeInterval);
+
+  energy = Math.min(maxEnergy, energy + restored);
+
+  if (energy >= maxEnergy) {
+    lastTime = now;
+  } else {
+    lastTime += restored * rechargeInterval;
+  }
+
+  saveGame();
+
+}
+
+// LEADERBOARD SAMPLE DATA
+const demoPlayers = [
+  { name: "Nova King", points: 12500, avatar: "👑" },
+  { name: "Star Player", points: 10800, avatar: "⭐" },
+  { name: "Lightning", points: 9500, avatar: "⚡" },
+  { name: "Crypto Hero", points: 8200, avatar: "💎" },
+  { name: "Shadow", points: 7000, avatar: "🌙" },
+  { name: "Fire Boy", points: 6100, avatar: "🔥" },
+  { name: "Super Tapper", points: 5000, avatar: "🚀" },
+  { name: "Nova Champ", points: 4200, avatar: "🏅" },
+  { name: "Blue Star", points: 3500, avatar: "🌟" },
+  { name: "Power Player", points: 2800, avatar: "💫" }
+];
+
+// BUILD PLAYER LIST
+function getLeaderboard() {
+
+  const players = demoPlayers.map(player => ({
+    ...player,
+    isMe: false
+  }));
+
+  players.push({
+    name: "You",
+    points: points,
+    avatar: "👤",
+    isMe: true
+  });
+
+  players.sort((a, b) => b.points - a.points);
+
+  return players;
+
 }
 
 // UPDATE DISPLAY
@@ -579,26 +824,9 @@ function updateDisplay() {
 
   document.getElementById("profileFriends").textContent =
     friendCount;
-}
 
-// RESTORE ENERGY
-function restoreEnergy() {
+  renderLeaderboard();
 
-  const now = Date.now();
-
-  const elapsed = Math.max(0, now - lastTime);
-
-  const restored = Math.floor(elapsed / rechargeInterval);
-
-  energy = Math.min(maxEnergy, energy + restored);
-
-  if (energy >= maxEnergy) {
-    lastTime = now;
-  } else {
-    lastTime += restored * rechargeInterval;
-  }
-
-  saveGame();
 }
 
 // TAP TO EARN
@@ -633,11 +861,12 @@ setInterval(() => {
 
     saveGame();
     updateDisplay();
+
   }
 
 }, rechargeInterval);
 
-// TASK DEFINITIONS
+// TASKS
 const taskDefinitions = [
   {
     id: "daily",
@@ -675,6 +904,7 @@ function getProgress(task) {
   }
 
   return 0;
+
 }
 
 // RENDER TASKS
@@ -767,7 +997,7 @@ function claimTask(taskId) {
 
 }
 
-// REFERRAL LINK
+// REFERRAL
 const referralLink =
   window.location.origin +
   window.location.pathname +
@@ -776,7 +1006,7 @@ const referralLink =
 document.getElementById("referralLink").textContent =
   referralLink;
 
-// COPY REFERRAL LINK
+// COPY LINK
 document.getElementById("copyButton").addEventListener("click", async () => {
 
   try {
@@ -805,7 +1035,7 @@ document.getElementById("copyButton").addEventListener("click", async () => {
 
 });
 
-// SHARE REFERRAL LINK
+// SHARE LINK
 document.getElementById("shareButton").addEventListener("click", async () => {
 
   const shareText =
@@ -815,13 +1045,15 @@ document.getElementById("shareButton").addEventListener("click", async () => {
   if (navigator.share) {
 
     try {
+
       await navigator.share({
         title: "Nova Earn",
         text: shareText,
         url: referralLink
       });
+
     } catch (e) {
-      // User cancelled sharing
+      // Sharing cancelled
     }
 
   } else {
@@ -857,61 +1089,73 @@ document.getElementById("demoInviteButton").addEventListener("click", () => {
 
 });
 
-// NAVIGATION
-const navItems = document.querySelectorAll("nav span");
+// RENDER LEADERBOARD
+function renderLeaderboard() {
 
-navItems.forEach(item => {
+  const players = getLeaderboard();
 
-  item.addEventListener("click", () => {
+  const podium = document.getElementById("podium");
 
-    const pageId = item.dataset.page;
+  const leaderList = document.getElementById("leaderList");
 
-    document.querySelectorAll(".page").forEach(page => {
-      page.classList.remove("active");
-    });
+  podium.innerHTML = "";
+  leaderList.innerHTML = "";
 
-    document.getElementById(pageId).classList.add("active");
+  const medals = ["🥇", "🥈", "🥉"];
 
-    navItems.forEach(nav => {
-      nav.classList.remove("active");
-    });
+  const podiumClasses = ["first", "second", "third"];
 
-    item.classList.add("active");
+  // TOP 3
+  const topThree = [
+    players[1],
+    players[0],
+    players[2]
+  ];
 
-    if (pageId === "tasksPage") {
-      renderTasks();
-    }
+  topThree.forEach((player, index) => {
 
-    updateDisplay();
+    const actualRank = players.indexOf(player) + 1;
+
+    const item = document.createElement("div");
+
+    item.className = "podium-player " + podiumClasses[index];
+
+    item.innerHTML = `
+      <div class="podium-medal">
+        ${medals[actualRank - 1]}
+      </div>
+
+      <div class="podium-name">
+        ${player.name}
+      </div>
+
+      <div class="podium-score">
+        ${player.points.toLocaleString()} pts
+      </div>
+
+      <div class="podium-rank">
+        Rank #${actualRank}
+      </div>
+    `;
+
+    podium.appendChild(item);
 
   });
 
-});
+  // TOP 10
+  players.slice(0, 10).forEach((player, index) => {
 
-// CHECK APP VISIBILITY
-document.addEventListener("visibilitychange", () => {
+    const row = document.createElement("div");
 
-  if (document.hidden) {
+    row.className = "leader-row";
 
-    saveGame();
+    if (player.isMe) {
+      row.style.border = "1px solid #38D9FF";
+      row.style.background = "#102E4A";
+    }
 
-  } else {
+    const rankText = index < 3
+      ? medals[index]
+      : "#" + (index + 1);
 
-    restoreEnergy();
-    renderTasks();
-    updateDisplay();
-
-  }
-
-});
-
-// START
-restoreEnergy();
-updateDisplay();
-renderTasks();
-
-</script>
-
-</body>
-</html>
-
+    row.innerHT
