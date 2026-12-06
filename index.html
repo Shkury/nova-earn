@@ -1,583 +1,605 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080D20">
-<title>NOVA EARN</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d20">
+  <title>NOVA EARN</title>
 
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#080D20;color:white;font-family:Arial,sans-serif;min-height:100vh;text-align:center;padding-bottom:85px}
-header{padding:25px 15px;color:#38D9FF;font-size:27px;font-weight:900;letter-spacing:3px}
-.page{display:none}.page.active{display:block}
-.balance{margin-top:25px}
-.balance p{color:#8B9BB8;font-size:12px;letter-spacing:2px}
-#points{font-size:43px;font-weight:bold;margin-top:10px;color:#38D9FF}
-.tap-area{margin:55px auto 35px;width:210px;height:210px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#244D80,#101B3A);border:4px solid #38D9FF;box-shadow:0 0 35px #168DFF70;cursor:pointer;user-select:none;touch-action:manipulation}
-.tap-area:active{transform:scale(.94)}
-.tap-area span{font-size:65px}
-.energy{width:80%;margin:20px auto}
-.energy-info{display:flex;justify-content:space-between;color:#AAB8D0;font-size:13px;margin-bottom:10px}
-.bar{height:10px;background:#202D48;border-radius:20px;overflow:hidden}
-#energyBar{height:100%;width:100%;background:linear-gradient(90deg,#28D9FF,#7865FF)}
-.tasks-heading{margin:25px 15px 10px;color:#38D9FF;font-size:23px}
-.subtitle{color:#8B9BB8;font-size:13px;margin:10px 15px 20px}
-.task-card,.friend-card,.profile-card,.leader-card{background:#111A31;border:1px solid #263858;border-radius:16px;margin:14px 15px;padding:18px;text-align:left}
-.task-title{font-size:17px;font-weight:bold;margin-bottom:9px}
-.task-description{color:#8B9BB8;font-size:13px;margin-bottom:13px}
-.task-progress{height:8px;background:#263858;border-radius:20px;overflow:hidden;margin-bottom:13px}
-.task-progress div{height:100%;background:linear-gradient(90deg,#28D9FF,#7865FF)}
-.task-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.task-reward{color:#38D9FF;font-size:13px;font-weight:bold}
-button{background:#168DFF;border:none;color:white;border-radius:9px;padding:11px 14px;font-weight:bold;cursor:pointer}
-button:disabled{background:#263858;color:#8B9BB8;cursor:default}
-.friend-card{text-align:center;padding:22px 16px}
-.friend-icon{font-size:48px;margin-bottom:12px}
-.referral-link{background:#080D20;border:1px solid #263858;border-radius:9px;padding:13px;margin:15px 0;color:#38D9FF;font-size:12px;word-break:break-all;text-align:left}
-.button-row{display:flex;gap:10px;margin-top:12px}
-.button-row button{flex:1}
-.secondary-button{background:#263858}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px}
-.stat-box{background:#111A31;border:1px solid #263858;border-radius:12px;padding:18px 8px}
-.stat-box strong{display:block;color:#38D9FF;font-size:25px;margin-bottom:7px}
-.stat-box span{color:#8B9BB8;font-size:12px}
-.leader-card{text-align:center}
-.podium{display:flex;justify-content:center;align-items:end;gap:8px;margin:20px 0 25px}
-.podium-player{flex:1;background:#172744;border:1px solid #304A70;border-radius:12px;padding:14px 4px}
-.podium-player.first{padding-top:25px;border-color:#F5C542}
-.podium-medal{font-size:27px;margin-bottom:8px}
-.podium-name{font-size:12px;font-weight:bold;word-break:break-word}
-.podium-score{color:#38D9FF;font-size:11px;margin-top:7px}
-.podium-rank{color:#AAB8D0;font-size:11px;margin-top:7px}
-.leader-list{margin-top:15px}
-.leader-row{display:flex;align-items:center;gap:10px;background:#17233B;border-radius:10px;padding:13px 10px;margin:8px 0;text-align:left}
-.leader-rank{color:#38D9FF;font-size:15px;font-weight:bold;min-width:27px}
-.leader-avatar{width:35px;height:35px;border-radius:50%;background:#263F68;display:flex;justify-content:center;align-items:center;font-size:18px}
-.leader-info{flex:1;min-width:0}
-.leader-info strong{display:block;font-size:13px}
-.leader-info small{display:block;color:#8B9BB8;font-size:10px;margin-top:4px}
-.leader-score{color:#38D9FF;font-size:12px;font-weight:bold}
-.my-rank{background:#102E4A;border:1px solid #38D9FF;border-radius:12px;margin:15px;padding:17px}
-.my-rank p{color:#AAB8D0;font-size:12px}
-.my-rank h2{color:#38D9FF;margin-top:8px}
-.profile-card{text-align:center;padding:25px}
-.profile-card p{color:#8B9BB8;margin-top:12px;font-size:13px}
-.note{color:#8292AE;font-size:11px;line-height:1.5;margin:15px}
-nav{position:fixed;bottom:0;left:0;width:100%;padding:13px 2px;background:#111A31;display:flex;justify-content:space-around;color:#9BAAC5;font-size:11px;z-index:10}
-nav span{cursor:pointer;padding:5px 2px}
-nav span.active{color:#38D9FF}
-footer{color:#687B9C;font-size:11px;padding:25px 0}
-</style>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      background: #080d20;
+    }
+    button { font: inherit; cursor: pointer; }
+    .app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: auto;
+      padding: 18px 16px 100px;
+      background: radial-gradient(circle at top, #17244a 0, #080d20 48%);
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 25px;
+    }
+    .brand { font-size: 23px; font-weight: 900; letter-spacing: 2px; }
+    .brand span { color: #37e8ff; }
+    .badge {
+      background: #172746;
+      border: 1px solid #2c4774;
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      color: #b9d7ff;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+    .welcome { color: #a8b9d8; font-size: 14px; }
+    h1 { font-size: 27px; margin: 8px 0 20px; }
+    .balance-card {
+      text-align: center;
+      padding: 22px 16px;
+      border: 1px solid #294b78;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #142b50, #10182f);
+      box-shadow: 0 12px 35px #0005;
+    }
+    .small-label { color: #a9c1e5; font-size: 13px; }
+    .points {
+      font-size: 38px;
+      font-weight: 900;
+      margin: 8px 0;
+      color: #fff;
+      overflow-wrap: anywhere;
+    }
+    .tap-area {
+      display: flex;
+      justify-content: center;
+      margin: 28px 0 20px;
+    }
+    #tapButton {
+      width: 205px;
+      height: 205px;
+      border-radius: 50%;
+      border: 8px solid #244b78;
+      background: radial-gradient(circle at 35% 25%, #75f5ff, #168bdc 55%, #16428d);
+      box-shadow: 0 0 30px #1bbfff88, inset 0 0 22px #fff8;
+      color: white;
+      font-size: 65px;
+      font-weight: bold;
+      transition: transform .08s;
+    }
+    #tapButton:active { transform: scale(.94); }
+    .energy-wrap { margin-top: 18px; text-align: left; }
+    .energy-top {
+      display: flex;
+      justify-content: space-between;
+      color: #b8c9e5;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .bar {
+      height: 10px;
+      background: #263653;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #27d9ff, #61ffb4);
+      border-radius: 20px;
+      transition: width .2s;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .info-box, .panel {
+      background: #111d36;
+      border: 1px solid #263b60;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .info-box strong { display: block; font-size: 20px; margin-top: 6px; }
+    .section-title { font-size: 22px; margin: 8px 0 18px; }
+    .task {
+      background: #111d36;
+      border: 1px solid #293f65;
+      border-radius: 15px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    .task-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .task-name { font-weight: bold; margin-bottom: 6px; }
+    .task-desc { font-size: 12px; color: #9eb2d3; }
+    .reward { color: #52e9ff; font-weight: bold; font-size: 13px; margin-top: 7px; }
+    .action {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: #20bce9;
+      color: #061327;
+      font-weight: bold;
+      min-width: 76px;
+    }
+    .action:disabled { background: #34435d; color: #aab7cc; cursor: default; }
+    .primary {
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 16px;
+      width: 100%;
+      color: #061327;
+      font-weight: bold;
+      background: linear-gradient(90deg, #36dfff, #65f4bd);
+      margin-top: 14px;
+    }
+    .muted { color: #9eb2d3; font-size: 13px; line-height: 1.5; }
+    .friend-code {
+      padding: 13px;
+      border-radius: 10px;
+      background: #091329;
+      border: 1px dashed #3c679b;
+      overflow-wrap: anywhere;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .rank-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 4px;
+      border-bottom: 1px solid #263b60;
+      font-size: 14px;
+    }
+    .profile-icon {
+      width: 70px;
+      height: 70px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      margin: 5px auto 12px;
+      background: #173d68;
+      font-size: 34px;
+    }
+    .profile-name { text-align: center; font-size: 20px; font-weight: bold; }
+    .profile-id { text-align: center; color: #9eb2d3; font-size: 12px; margin-top: 6px; }
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      padding: 9px 5px calc(9px + env(safe-area-inset-bottom));
+      background: #0b1429f5;
+      border-top: 1px solid #263b60;
+      z-index: 10;
+    }
+    .nav button {
+      border: 0;
+      background: transparent;
+      color: #8fa4c8;
+      padding: 7px 2px;
+      border-radius: 10px;
+      font-size: 11px;
+    }
+    .nav button span { display: block; font-size: 20px; margin-bottom: 4px; }
+    .nav button.active { color: #43e3ff; background: #142747; }
+    .notice {
+      text-align: center;
+      color: #8fa4c8;
+      font-size: 11px;
+      margin-top: 22px;
+    }
+  </style>
 </head>
 
 <body>
+<div class="app">
 
-<header>✦ NOVA EARN</header>
+  <header class="top">
+    <div class="brand">NOVA <span>EARN</span></div>
+    <div class="badge">DEMO VERSION</div>
+  </header>
 
-<section id="homePage" class="page active">
-  <section class="balance">
-    <p>YOUR TOTAL POINTS</p>
-    <div id="points">0</div>
-  </section>
+  <main>
+    <!-- HOME -->
+    <section class="page active" id="home">
+      <div class="welcome">Welcome to Nova Earn</div>
+      <h1>Tap and collect points</h1>
 
-  <div class="tap-area" id="tapButton"><span>⚡</span></div>
-  <h3>TAP TO EARN</h3>
-  <p class="subtitle">Tap the Nova energy core!</p>
+      <div class="balance-card">
+        <div class="small-label">YOUR TOTAL POINTS</div>
+        <div class="points" id="points">0</div>
+        <div class="small-label">Keep tapping to collect demo points</div>
 
-  <section class="energy">
-    <div class="energy-info">
-      <span>⚡ Energy</span>
-      <span id="energyText">1000 / 1000</span>
-    </div>
-    <div class="bar"><div id="energyBar"></div></div>
-  </section>
-</section>
+        <div class="tap-area">
+          <button id="tapButton" aria-label="Tap to earn">⚡</button>
+        </div>
 
-<section id="tasksPage" class="page">
-  <h2 class="tasks-heading">🎯 DAILY TASKS</h2>
-  <p class="subtitle">Complete missions and collect demo points!</p>
-  <div id="tasksList"></div>
-</section>
+        <div class="energy-wrap">
+          <div class="energy-top">
+            <span>⚡ Energy</span>
+            <span id="energyText">1000 / 1000</span>
+          </div>
+          <div class="bar">
+            <div class="bar-fill" id="energyBar"></div>
+          </div>
+        </div>
+      </div>
 
-<section id="friendsPage" class="page">
-  <h2 class="tasks-heading">👥 INVITE FRIENDS</h2>
-  <p class="subtitle">Share your referral link with your friends!</p>
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="small-label">Total taps</div>
+          <strong id="tapCount">0</strong>
+        </div>
+        <div class="info-box">
+          <div class="small-label">Today's taps</div>
+          <strong id="todayTaps">0</strong>
+        </div>
+      </div>
+      <div class="notice">Demo points only · No cash value</div>
+    </section>
 
-  <div class="friend-card">
-    <div class="friend-icon">🎁</div>
-    <h3>Your Referral Link</h3>
-    <p class="subtitle">Invite friends using your personal link.</p>
-    <div class="referral-link" id="referralLink">Loading...</div>
-    <div class="button-row">
-      <button id="copyButton">📋 Copy Link</button>
-      <button id="shareButton" class="secondary-button">↗ Share</button>
-    </div>
-  </div>
+    <!-- TASKS -->
+    <section class="page" id="tasks">
+      <h2 class="section-title">Daily Tasks</h2>
+      <p class="muted">Complete tasks and claim your demo rewards.</p>
+      <div id="taskList"></div>
+    </section>
 
-  <div class="stats">
-    <div class="stat-box"><strong id="friendCount">0</strong><span>Demo Invites</span></div>
-    <div class="stat-box"><strong id="referralPoints">0</strong><span>Referral Points</span></div>
-  </div>
+    <!-- FRIENDS -->
+    <section class="page" id="friends">
+      <h2 class="section-title">Invite Friends</h2>
+      <div class="panel">
+        <h3>Grow together!</h3>
+        <p class="muted">Share Nova Earn with your friends. This is a demo referral section; invitations are not verified or rewarded automatically.</p>
+        <div class="small-label">Your demo invite link</div>
+        <div class="friend-code" id="inviteLink">Loading...</div>
+        <button class="primary" id="copyInvite">Copy invite link</button>
+        <p class="muted" id="copyStatus"></p>
+      </div>
+    </section>
 
-  <div class="friend-card">
-    <h3>🎯 Referral Demo Reward</h3>
-    <p class="subtitle">Test the referral feature by adding a demo friend.</p>
-    <h2 style="color:#38D9FF;margin:15px">+10 Points</h2>
-    <button id="demoInviteButton">+ Add Demo Friend</button>
-  </div>
+    <!-- RANK -->
+    <section class="page" id="rank">
+      <h2 class="section-title">Leaderboard</h2>
+      <div class="panel">
+        <p class="muted">Sample leaderboard — these are example players, not live user rankings.</p>
+        <div class="rank-row"><span>🥇 Nova Player</span><strong>25,000</strong></div>
+        <div class="rank-row"><span>🥈 Star Tapper</span><strong>18,500</strong></div>
+        <div class="rank-row"><span>🥉 Sky Hunter</span><strong>12,000</strong></div>
+        <div class="rank-row"><span>⭐ You</span><strong id="myRankPoints">0</strong></div>
+      </div>
+    </section>
 
-  <p class="note">Demo invites are not verified real users. Real referral tracking requires a secure backend.</p>
-</section>
+    <!-- PROFILE -->
+    <section class="page" id="profile">
+      <h2 class="section-title">My Profile</h2>
+      <div class="panel">
+        <div class="profile-icon">👤</div>
+        <div class="profile-name" id="profileName">Nova Player</div>
+        <div class="profile-id" id="profileId">Local demo account</div>
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="small-label">Points</div>
+            <strong id="profilePoints">0</strong>
+          </div>
+          <div class="info-box">
+            <div class="small-label">Total taps</div>
+            <strong id="profileTaps">0</strong>
+          </div>
+        </div>
+        <p class="muted">Your progress is saved only in this browser on this device. It is not synced to a server.</p>
+        <button class="primary" id="resetButton">Reset demo progress</button>
+      </div>
+    </section>
+  </main>
+</div>
 
-<section id="leaderboardPage" class="page">
-  <h2 class="tasks-heading">🏆 LEADERBOARD</h2>
-  <p class="subtitle">Top players of Nova Earn</p>
-
-  <div class="leader-card">
-    <h3 style="color:#38D9FF">⭐ TOP 3 PLAYERS</h3>
-    <div class="podium" id="podium"></div>
-    <h3 style="text-align:left;margin:20px 5px 12px">🏆 TOP 10 RANKING</h3>
-    <div class="leader-list" id="leaderList"></div>
-  </div>
-
-  <div class="my-rank">
-    <p>YOUR CURRENT DEMO RANK</p>
-    <h2 id="myRank">#--</h2>
-    <p id="myRankPoints">0 Points</p>
-  </div>
-
-  <p class="note">Sample leaderboard stored in this browser. It is not a live ranking of other users.</p>
-</section>
-
-<section id="profilePage" class="page">
-  <h2 class="tasks-heading">👤 PROFILE</h2>
-  <div class="profile-card">
-    <div style="font-size:45px">👤</div>
-    <h3>Nova Earn Player</h3>
-    <p>Total Points</p>
-    <h2 id="profilePoints" style="color:#38D9FF;margin-top:10px">0</h2>
-    <p>Demo Invited Friends</p>
-    <h2 id="profileFriends" style="color:#38D9FF;margin-top:10px">0</h2>
-    <p>Leaderboard Rank</p>
-    <h2 id="profileRank" style="color:#38D9FF;margin-top:10px">#--</h2>
-  </div>
-</section>
-
-<footer>NOVA EARN • DEMO GAME POINTS</footer>
-
-<nav>
-  <span class="active" data-page="homePage">🏠 Home</span>
-  <span data-page="tasksPage">🎯 Tasks</span>
-  <span data-page="friendsPage">👥 Friends</span>
-  <span data-page="leaderboardPage">🏆 Rank</span>
-  <span data-page="profilePage">👤 Profile</span>
+<nav class="nav">
+  <button class="active" data-page="home"><span>🏠</span>Home</button>
+  <button data-page="tasks"><span>🎯</span>Tasks</button>
+  <button data-page="friends"><span>👥</span>Friends</button>
+  <button data-page="rank"><span>🏆</span>Rank</button>
+  <button data-page="profile"><span>👤</span>Profile</button>
 </nav>
 
 <script>
-"use strict";
+(function () {
+  "use strict";
 
-// TELEGRAM MINI APP
-const tg = window.Telegram?.WebApp;
-if (tg) {
-  tg.ready();
-  tg.expand();
-}
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) {
+    tg.ready();
+    tg.expand();
+  }
 
-// SETTINGS
-const maxEnergy = 1000;
-const rechargeInterval = 2000;
+  const MAX_ENERGY = 1000;
+  const REGEN_MS = 2000;
+  const STORAGE_KEY = "nova_earn_demo_v2";
 
-// SAFE NUMBER READER
-function readNumber(key, fallback) {
-  const value = Number(localStorage.getItem(key));
-  return Number.isFinite(value) && value >= 0 ? value : fallback;
-}
+  function todayKey() {
+    const d = new Date();
+    return d.getFullYear() + "-" +
+      String(d.getMonth() + 1).padStart(2, "0") + "-" +
+      String(d.getDate()).padStart(2, "0");
+  }
 
-// GAME DATA
-let points = readNumber("nova_points", 0);
-let energy = Math.min(maxEnergy, readNumber("nova_energy", maxEnergy));
-let lastTime = readNumber("nova_time", Date.now());
+  function defaultData() {
+    return {
+      points: 0,
+      energy: MAX_ENERGY,
+      totalTaps: 0,
+      todayTaps: 0,
+      date: todayKey(),
+      lastTime: Date.now(),
+      claimed: []
+    };
+  }
 
-function getToday() {
-  const d = new Date();
-  return d.getFullYear() + "-" +
-    String(d.getMonth()+1).padStart(2,"0") + "-" +
-    String(d.getDate()).padStart(2,"0");
-}
+  function loadData() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (!saved || typeof saved !== "object") return defaultData();
 
-function loadDailyData() {
-  try {
-    const data = JSON.parse(localStorage.getItem("nova_daily"));
-    if (data && data.date === getToday()) {
       return {
-        date: getToday(),
-        taps: Number(data.taps) || 0,
-        earned: Number(data.earned) || 0,
-        claimed: {
-          daily: !!data.claimed?.daily,
-          taps: !!data.claimed?.taps,
-          points: !!data.claimed?.points
-        }
+        ...defaultData(),
+        ...saved,
+        points: Math.max(0, Number(saved.points) || 0),
+        energy: Math.max(0, Math.min(MAX_ENERGY, Number(saved.energy) || 0)),
+        totalTaps: Math.max(0, Number(saved.totalTaps) || 0),
+        todayTaps: Math.max(0, Number(saved.todayTaps) || 0),
+        claimed: Array.isArray(saved.claimed) ? saved.claimed : []
       };
+    } catch (error) {
+      return defaultData();
     }
-  } catch (e) {}
-  return {
-    date: getToday(),
-    taps: 0,
-    earned: 0,
-    claimed: {daily:false,taps:false,points:false}
-  };
-}
-
-let daily = loadDailyData();
-
-function getReferralId() {
-  let id = localStorage.getItem("nova_referral_id");
-  if (!id) {
-    id = "NOVA" + Math.random().toString(36).substring(2,10).toUpperCase();
-    localStorage.setItem("nova_referral_id", id);
-  }
-  return id;
-}
-
-const referralId = getReferralId();
-let friendCount = readNumber("nova_friend_count", 0);
-let referralPoints = readNumber("nova_referral_points", 0);
-
-// SAVE DATA
-function saveGame() {
-  localStorage.setItem("nova_points", String(points));
-  localStorage.setItem("nova_energy", String(energy));
-  localStorage.setItem("nova_time", String(lastTime));
-  localStorage.setItem("nova_daily", JSON.stringify(daily));
-  localStorage.setItem("nova_friend_count", String(friendCount));
-  localStorage.setItem("nova_referral_points", String(referralPoints));
-}
-
-// ENERGY RECHARGE
-function restoreEnergy() {
-  const now = Date.now();
-  const elapsed = Math.max(0, now - lastTime);
-  const restored = Math.floor(elapsed / rechargeInterval);
-
-  if (restored > 0) {
-    energy = Math.min(maxEnergy, energy + restored);
-    lastTime += restored * rechargeInterval;
   }
 
-  if (energy >= maxEnergy) {
-    energy = maxEnergy;
-    lastTime = now;
-  }
-  saveGame();
-}
+  let data = loadData();
 
-// DAILY TASKS
-const taskDefinitions = [
-  {id:"daily",title:"🎁 Daily Login",description:"Claim your daily login reward.",target:1,reward:20},
-  {id:"taps",title:"⚡ Tap Master",description:"Complete 100 taps today.",target:100,reward:50},
-  {id:"points",title:"⭐ Point Collector",description:"Earn 50 points through tapping today.",target:50,reward:25}
-];
-
-function getProgress(task) {
-  if (task.id === "daily") return 1;
-  if (task.id === "taps") return Math.min(daily.taps, task.target);
-  if (task.id === "points") return Math.min(daily.earned, task.target);
-  return 0;
-}
-
-function renderTasks() {
-  if (daily.date !== getToday()) {
-    daily = loadDailyData();
-    saveGame();
+  function saveData() {
+    data.lastTime = Date.now();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (error) {
+      console.warn("Could not save demo progress", error);
+    }
   }
 
-  const list = document.getElementById("tasksList");
-  list.innerHTML = "";
+  function applyDailyReset() {
+    const today = todayKey();
+    if (data.date !== today) {
+      data.date = today;
+      data.todayTaps = 0;
+      data.claimed = [];
+    }
+  }
 
-  taskDefinitions.forEach(task => {
-    const progress = getProgress(task);
-    const completed = progress >= task.target;
-    const claimed = daily.claimed[task.id];
-    const percentage = Math.min(100, progress / task.target * 100);
+  function restoreEnergy() {
+    const now = Date.now();
+    const previous = Number(data.lastTime) || now;
+    const elapsed = Math.max(0, now - previous);
+    const restored = Math.floor(elapsed / REGEN_MS);
 
-    const card = document.createElement("div");
-    card.className = "task-card";
+    data.energy = Math.min(MAX_ENERGY, data.energy + restored);
+    data.lastTime = now;
+    applyDailyReset();
+    saveData();
+  }
 
-    const title = document.createElement("div");
-    title.className = "task-title";
-    title.textContent = task.title;
+  const $ = (id) => document.getElementById(id);
 
-    const description = document.createElement("div");
-    description.className = "task-description";
-    description.textContent = task.description;
+  function updateUI() {
+    $("points").textContent = data.points.toLocaleString();
+    $("energyText").textContent = data.energy + " / " + MAX_ENERGY;
+    $("energyBar").style.width = (data.energy / MAX_ENERGY * 100) + "%";
+    $("tapCount").textContent = data.totalTaps.toLocaleString();
+    $("todayTaps").textContent = data.todayTaps.toLocaleString();
+    $("myRankPoints").textContent = data.points.toLocaleString();
+    $("profilePoints").textContent = data.points.toLocaleString();
+    $("profileTaps").textContent = data.totalTaps.toLocaleString();
 
-    const progressBar = document.createElement("div");
-    progressBar.className = "task-progress";
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      const user = tg.initDataUnsafe.user;
+      const name = [user.first_name, user.last_name].filter(Boolean).join(" ");
+      $("profileName").textContent = name || "Nova Player";
+      $("profileId").textContent = "Telegram ID: " + user.id;
+    } else {
+      $("profileName").textContent = "Nova Player";
+      $("profileId").textContent = "Local demo account";
+    }
+  }
 
-    const fill = document.createElement("div");
-    fill.style.width = percentage + "%";
-    progressBar.appendChild(fill);
+  function showPage(pageName) {
+    document.querySelectorAll(".page").forEach((page) => {
+      page.classList.toggle("active", page.id === pageName);
+    });
 
-    const bottom = document.createElement("div");
-    bottom.className = "task-bottom";
+    document.querySelectorAll(".nav button").forEach((button) => {
+      button.classList.toggle("active", button.dataset.page === pageName);
+    });
 
-    const reward = document.createElement("span");
-    reward.className = "task-reward";
-    reward.textContent = "🎁 +" + task.reward + " Points";
+    if (pageName === "tasks") renderTasks();
+    updateUI();
+  }
 
-    const button = document.createElement("button");
-    button.disabled = claimed || !completed;
-    button.textContent = claimed ? "Claimed ✓" : completed ? "Claim" : progress + " / " + task.target;
-    button.addEventListener("click", () => claimTask(task.id));
-
-    bottom.append(reward, button);
-    card.append(title, description, progressBar, bottom);
-    list.appendChild(card);
+  document.querySelectorAll(".nav button").forEach((button) => {
+    button.addEventListener("click", () => {
+      showPage(button.dataset.page);
+    });
   });
-}
 
-function claimTask(taskId) {
-  const task = taskDefinitions.find(t => t.id === taskId);
-  if (!task || daily.claimed[taskId]) return;
-  if (getProgress(task) < task.target) return;
+  $("tapButton").addEventListener("click", () => {
+    restoreEnergy();
 
-  daily.claimed[taskId] = true;
-  points += task.reward;
+    if (data.energy <= 0) {
+      updateUI();
+      return;
+    }
 
-  saveGame();
-  updateDisplay();
+    data.points += 1;
+    data.energy -= 1;
+    data.totalTaps += 1;
+    data.todayTaps += 1;
+
+    saveData();
+    updateUI();
+  });
+
+  const tasks = [
+    {
+      id: "login",
+      name: "Daily login",
+      desc: "Open Nova Earn today",
+      reward: 10,
+      ready: () => true
+    },
+    {
+      id: "tap50",
+      name: "Tap 50 times",
+      desc: "Reach 50 taps today",
+      reward: 25,
+      ready: () => data.todayTaps >= 50
+    },
+    {
+      id: "tap200",
+      name: "Tap 200 times",
+      desc: "Reach 200 taps today",
+      reward: 100,
+      ready: () => data.todayTaps >= 200
+    }
+  ];
+
+  function renderTasks() {
+    const list = $("taskList");
+    list.innerHTML = "";
+
+    tasks.forEach((task) => {
+      const claimed = data.claimed.includes(task.id);
+      const ready = task.ready();
+
+      const card = document.createElement("div");
+      card.className = "task";
+
+      const row = document.createElement("div");
+      row.className = "task-row";
+
+      const info = document.createElement("div");
+      const name = document.createElement("div");
+      name.className = "task-name";
+      name.textContent = task.name;
+
+      const desc = document.createElement("div");
+      desc.className = "task-desc";
+      desc.textContent = task.desc;
+
+      const reward = document.createElement("div");
+      reward.className = "reward";
+      reward.textContent = "+" + task.reward + " points";
+
+      info.append(name, desc, reward);
+
+      const button = document.createElement("button");
+      button.className = "action";
+      button.textContent = claimed ? "Claimed" : (ready ? "Claim" : "Locked");
+      button.disabled = claimed || !ready;
+
+      button.addEventListener("click", () => {
+        if (data.claimed.includes(task.id) || !task.ready()) return;
+
+        data.claimed.push(task.id);
+        data.points += task.reward;
+        saveData();
+        updateUI();
+        renderTasks();
+      });
+
+      row.append(info, button);
+      card.append(row);
+      list.append(card);
+    });
+  }
+
+  function makeInviteLink() {
+    const botUsername = tg && tg.initDataUnsafe && tg.initDataUnsafe.user
+      ? ""
+      : "";
+
+    if (botUsername) {
+      return "https://t.me/" + botUsername + "?start=invite";
+    }
+    return window.location.href;
+  }
+
+  $("inviteLink").textContent = makeInviteLink();
+
+  $("copyInvite").addEventListener("click", async () => {
+    const link = $("inviteLink").textContent;
+    const status = $("copyStatus");
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(link);
+        status.textContent = "Invite link copied!";
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = link;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
+        status.textContent = "Invite link copied!";
+      }
+    } catch (error) {
+      status.textContent = "Copy nahi hua. Link ko manually copy karo.";
+    }
+  });
+
+  $("resetButton").addEventListener("click", () => {
+    const confirmed = window.confirm("Are you sure? Your demo points and taps will be reset.");
+    if (!confirmed) return;
+
+    data = defaultData();
+    saveData();
+    updateUI();
+    renderTasks();
+    showPage("home");
+  });
+
+  restoreEnergy();
+  updateUI();
   renderTasks();
 
-  alert("Congratulations! +" + task.reward + " demo points added!");
-}
+  setInterval(() => {
+    const before = data.energy;
+    restoreEnergy();
+    if (data.energy !== before) updateUI();
+  }, 1000);
 
-// DEMO LEADERBOARD
-const demoPlayers = [
-  {name:"Nova King",points:12500,avatar:"👑"},
-  {name:"Star Player",points:10800,avatar:"⭐"},
-  {name:"Lightning",points:9500,avatar:"⚡"},
-  {name:"Crypto Hero",points:8200,avatar:"💎"},
-  {name:"Shadow",points:7000,avatar:"🌙"},
-  {name:"Fire Boy",points:6100,avatar:"🔥"},
-  {name:"Super Tapper",points:5000,avatar:"🚀"},
-  {name:"Nova Champ",points:4200,avatar:"🏅"},
-  {name:"Blue Star",points:3500,avatar:"🌟"},
-  {name:"Power Player",points:2800,avatar:"💫"}
-];
+})();
+</script>
 
-function getLeaderboard() {
-  const players = demoPlayers.map(player => ({...player,isMe:false}));
-  players.push({name:"You",points:points,avatar:"👤",isMe:true});
-  players.sort((a,b) => b.points-a.points);
-  return players;
-}
+</body>
+</html>
 
-function renderLeaderboard() {
-  const players = getLeaderboard();
-  const podium = document.getElementById("podium");
-  const leaderList = document.getElementById("leaderList");
-
-  podium.innerHTML = "";
-  leaderList.innerHTML = "";
-
-  const medals = ["🥇","🥈","🥉"];
-  const topThree = [players[1],players[0],players[2]];
-
-  topThree.forEach(player => {
-    const rank = players.indexOf(player) + 1;
-    const item = document.createElement("div");
-    item.className = "podium-player " + (rank === 1 ? "first" : rank === 2 ? "second" : "third");
-
-    const medal = document.createElement("div");
-    medal.className = "podium-medal";
-    medal.textContent = medals[rank-1];
-
-    const name = document.createElement("div");
-    name.className = "podium-name";
-    name.textContent = player.name;
-
-    const score = document.createElement("div");
-    score.className = "podium-score";
-    score.textContent = player.points.toLocaleString() + " pts";
-
-    const rankText = document.createElement("div");
-    rankText.className = "podium-rank";
-    rankText.textContent = "Rank #" + rank;
-
-    item.append(medal,name,score,rankText);
-    podium.appendChild(item);
-  });
-
-  players.slice(0,10).forEach((player,index) => {
-    const row = document.createElement("div");
-    row.className = "leader-row";
-    if (player.isMe) {
-      row.style.border = "1px solid #38D9FF";
-      row.style.background = "#102E4A";
-    }
-
-    const rank = document.createElement("div");
-    rank.className = "leader-rank";
-    rank.textContent = index < 3 ? medals[index] : "#" + (index+1);
-
-    const avatar = document.createElement("div");
-    avatar.className = "leader-avatar";
-    avatar.textContent = player.avatar;
-
-    const info = document.createElement("div");
-    info.className = "leader-info";
-
-    const playerName = document.createElement("strong");
-    playerName.textContent = player.name;
-
-    const small = document.createElement("small");
-    small.textContent = player.isMe ? "Your player account" : "Demo player";
-
-    info.append(playerName,small);
-
-    const score = document.createElement("div");
-    score.className = "leader-score";
-    score.textContent = player.points.toLocaleString();
-
-    row.append(rank,avatar,info,score);
-    leaderList.appendChild(row);
-  });
-
-  const myPosition = players.findIndex(player => player.isMe) + 1;
-  document.getElementById("myRank").textContent = "#" + myPosition;
-  document.getElementById("myRankPoints").textContent = points.toLocaleString() + " Points";
-  document.getElementById("profileRank").textContent = "#" + myPosition;
-}
-
-// UPDATE DISPLAY
-function updateDisplay() {
-  document.getElementById("points").textContent = points.toLocaleString();
-  document.getElementById("energyText").textContent = energy + " / " + maxEnergy;
-  document.getElementById("energyBar").style.width = (energy/maxEnergy*100) + "%";
-
-  document.getElementById("profilePoints").textContent = points.toLocaleString();
-  document.getElementById("friendCount").textContent = friendCount;
-  document.getElementById("referralPoints").textContent = referralPoints;
-  document.getElementById("profileFriends").textContent = friendCount;
-
-  renderLeaderboard();
-}
-
-// TAP BUTTON
-document.getElementById("tapButton").addEventListener("click", () => {
-  restoreEnergy();
-
-  if (energy < 1) {
-    alert("Energy finished! Please wait for recharge.");
-    updateDisplay();
-    return;
-  }
-
-  points++;
-  energy--;
-  daily.taps++;
-  daily.earned++;
-
-  saveGame();
-  updateDisplay();
-
-  if (document.getElementById("tasksPage").classList.contains("active")) {
-    renderTasks();
-  }
-});
-
-// ENERGY TIMER
-setInterval(() => {
-  const oldEnergy = energy;
-  restoreEnergy();
-
-  if (energy !== oldEnergy) updateDisplay();
-}, 1000);
-
-// REFERRAL LINK
-const referralLink = window.location.origin +
-  window.location.pathname + "?ref=" + encodeURIComponent(referralId);
-
-document.getElementById("referralLink").textContent = referralLink;
-
-// COPY LINK
-document.getElementById("copyButton").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(referralLink);
-    alert("Referral link copied!");
-  } catch (e) {
-    const input = document.createElement("textarea");
-    input.value = referralLink;
-    document.body.appendChild(input);
-    input.select();
-    const copied = document.execCommand("copy");
-    input.remove();
-    alert(copied ? "Referral link copied!" : "Please copy the link manually.");
-  }
-});
-
-// SHARE LINK
-document.getElementById("shareButton").addEventListener("click", async () => {
-  const shareText = "Join me on Nova Earn! " + referralLink;
-
-  if (navigator.share) {
-    try {
-      await navigator.share({
-        title:"Nova Earn",
-        text:shareText,
-        url:referralLink
-      });
-    } catch (e) {}
-  } else {
-    try {
-      await navigator.clipboard.writeText(shareText);
-      alert("Invite message copied!");
-    } catch (e) {
-      alert("Please use the Copy Link button.");
-    }
-  }
-});
-
-// DEMO INVITE
-document.getElementById("demoInviteButton").addEventListener("click", () => {
-  const confirmed = confirm("Add one TEST friend and receive 10 demo points?");
-  if (!confirmed) return;
-
-  friendCount++;
-  referralPoints += 10;
-  points += 10;
-
-  saveGame();
-  updateDisplay();
-  alert("Demo friend added! +10 demo points.");
-});
-
-// NAVIGATION
-const navItems = document.querySelectorAll("nav span");
-
-navItems.forEach(item => {
-  item.addEventListener("click", () => {
-    const pageId = item.dataset.page;
-
-    document.querySelectorAll(".page").forEach(page => {
-      page.classList.remove("active");
-    });
-
-    document.querySelectorAll("nav span").forEach(nav => {
-      nav.classList.remove("active");
-    });
-
-    document.getElementById(pageId).classList.add("active");
-    item.classList.add("active");
-
-    if (pageId === "tasksPage") renderTasks();
-    updateDisplay();
-  });
-});
-
-// SAVE WHEN APP IS HIDDEN
-document.addEventListener("visibilitychange", () => {
