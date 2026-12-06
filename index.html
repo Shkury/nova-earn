@@ -1,293 +1,550 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b18">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d20">
 <title>COSMO EARN</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080b18;color:#f4f7ff;font-family:Arial,sans-serif}
-.app{max-width:480px;margin:auto;min-height:100vh;padding:17px 15px 100px;background:radial-gradient(ellipse at 50% 0%,#17345b 0%,#0b1429 35%,#080b18 75%)}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.logo{font-size:21px;font-weight:900;letter-spacing:2px}
-.logo span{color:#38dcff}
-.avatar{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#1e91c8,#19305d);display:grid;place-items:center;font-size:25px;border:1px solid #4acfff}
-.league{background:#142541;border:1px solid #28527b;border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.league strong{color:#50ddff}
-.page{display:none}.page.active{display:block}
-h2{font-size:22px;margin:8px 0 15px}
-.muted{color:#91a7c7;font-size:12px;line-height:1.5}
-.card{background:linear-gradient(145deg,#14223c,#10192d);border:1px solid #263f61;border-radius:18px;padding:16px;margin-bottom:13px}
+body{
+ margin:0;background:#080d1c;color:#f4f7ff;
+ font-family:Arial,sans-serif;padding-bottom:105px;
+}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:16px 24px;background:linear-gradient(110deg,#091226,#102c50);
+ position:sticky;top:0;z-index:5;
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px}
+.logo span{color:#30d5f0}
+.profileShortcut{
+ border:0;background:transparent;color:#fff;
+ display:flex;flex-direction:column;align-items:center;
+ cursor:pointer;gap:3px;
+}
+.fox{
+ width:68px;height:68px;border-radius:22px;
+ border:1px solid #32cbed;background:#17375c;
+ display:grid;place-items:center;font-size:38px;
+}
+.profileShortcut small{font-size:12px;color:#8feaff}
+.container{padding:12px 24px;max-width:750px;margin:auto}
+.league{
+ background:#172746;border:1px solid #315477;border-radius:22px;
+ padding:22px;margin:16px 0 25px;
+ display:flex;justify-content:space-between;align-items:center;
+}
+.muted{color:#9aabc4}
+.cyan{color:#43d9f4}
+h2{font-size:30px;margin:20px 0 26px}
+h3{font-size:23px;margin:0 0 20px}
+.card{
+ background:linear-gradient(140deg,#15233e,#101d34);
+ border:1px solid #2c4567;border-radius:28px;
+ padding:27px;margin-bottom:22px;
+}
+.points{text-align:center;padding:32px 15px}
+.points strong{font-size:64px;display:block;margin:12px}
+button{
+ border:0;border-radius:17px;padding:19px;
+ font-size:17px;font-weight:bold;cursor:pointer;
+}
+.primary{
+ width:100%;color:#07182b;
+ background:linear-gradient(100deg,#22c6eb,#50e2bd);
+}
+.secondary{
+ background:#263d5d;color:#eaf5ff;
+}
+.tapButton{
+ width:190px;height:190px;border-radius:50%;
+ background:radial-gradient(circle,#35d8ee,#1374bd);
+ border:7px solid #244a75;font-size:78px;
+ box-shadow:0 0 35px #168edb55;
+ margin:20px auto;display:block;
+}
+.energy{
+ height:13px;background:#263b59;border-radius:20px;overflow:hidden;
+ margin:12px 0;
+}
+.energy div{height:100%;background:#38dfc2;width:100%;transition:.3s}
+.menuGrid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:13px;
+}
+.menuGrid button{
+ background:#172b49;color:#eaf5ff;border:1px solid #345173;
+ min-height:90px;
+}
+.task{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;padding:22px 0;border-top:1px solid #30435e;
+}
+.task button{padding:13px 17px;font-size:14px}
+input{
+ width:100%;padding:20px;border-radius:17px;
+ background:#09162b;border:1px solid #38516f;
+ color:white;font-size:17px;margin:12px 0 20px;
+}
+.nav{
+ position:fixed;bottom:0;left:0;right:0;z-index:10;
+ display:flex;justify-content:space-around;align-items:center;
+ background:#0b172b;border-top:1px solid #314766;
+ padding:10px 3px 14px;
+}
+.nav button{
+ flex:1;background:transparent;color:#8797b1;
+ padding:9px 2px;font-size:12px;font-weight:normal;
+ border-radius:15px;
+}
+.nav button span{display:block;font-size:27px;margin-bottom:5px}
+.nav button.active{background:#1a3457;color:#54e2f5}
+.notice{
+ background:#0b1b31;border:1px solid #304966;
+ border-radius:16px;padding:18px;color:#b9cce2;
+ line-height:1.5;margin-top:16px;
+}
+.hidden{display:none!important}
 .center{text-align:center}
-.label{font-size:12px;color:#9db5d5}
-.points{font-size:38px;font-weight:900;margin:8px 0;color:#fff}
-.fox{width:150px;height:150px;border-radius:50%;margin:17px auto;display:grid;place-items:center;font-size:85px;background:radial-gradient(circle,#235c8c,#102341 65%,#0a1529);border:5px solid #28618d;box-shadow:0 0 30px #1abfff55}
-.tap{width:100%;border:1px solid #3b9fca;background:linear-gradient(90deg,#116a9d,#163f72);color:white;padding:14px;border-radius:14px;font-size:16px;font-weight:bold}
-.tap:active{transform:scale(.98)}
-.energy{display:flex;justify-content:space-between;margin:14px 0 7px;color:#a9c3e3;font-size:12px}
-.bar{height:9px;border-radius:20px;background:#25334c;overflow:hidden}
-.fill{height:100%;width:100%;background:linear-gradient(90deg,#24b9fa,#52f0c3)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#111e35;border:1px solid #263e5e;border-radius:14px;padding:13px}
-.stat strong{display:block;margin-top:6px;font-size:19px}
-.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
-.menu-item{background:#14233d;border:1px solid #294667;border-radius:13px;padding:13px 5px;text-align:center;color:#dcecff;font-size:12px}
-.menu-item span{display:block;font-size:23px;margin-bottom:7px}
-.task{background:#14223b;border:1px solid #2a4567;border-radius:14px;padding:14px;margin-bottom:10px}
-.task-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.task-name{font-weight:bold;font-size:14px}
-.reward{font-size:12px;color:#42dfff;margin-top:6px}
-.btn{border:0;border-radius:10px;background:#36c9ed;color:#071326;font-weight:bold;padding:10px 13px}
-.btn:disabled{background:#35445b;color:#b2bfd0}
-.primary{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#24c8f5,#5ce8c0);font-weight:bold;color:#071326;margin-top:10px}
-.secondary{width:100%;padding:13px;border:1px solid #39739c;border-radius:12px;background:#172c49;color:#d8edff;font-weight:bold;margin-top:9px}
-.nav{position:fixed;bottom:0;left:0;width:100%;max-width:480px;left:50%;transform:translateX(-50%);display:flex;overflow-x:auto;background:#0b1428f5;border-top:1px solid #263d5c;padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:5}
-.nav button{flex:0 0 65px;border:0;background:none;color:#8298b9;font-size:10px;padding:6px 1px}
-.nav span{display:block;font-size:20px;margin-bottom:4px}
-.nav button.active{color:#40dcff;background:#172b49;border-radius:10px}
-.input{width:100%;background:#091326;border:1px solid #34516f;border-radius:10px;padding:13px;color:white;margin:8px 0}
-.status{background:#0c1a30;border:1px solid #294766;padding:12px;border-radius:10px;color:#a8c8e6;font-size:12px;line-height:1.5;margin-top:10px}
-.rank{display:flex;justify-content:space-between;padding:13px 3px;border-bottom:1px solid #293c59;font-size:13px}
+.avatar{
+ width:100px;height:100px;border-radius:50%;
+ background:#17375c;border:2px solid #39d7f0;
+ display:grid;place-items:center;font-size:55px;
+ margin:0 auto 18px;overflow:hidden;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.profileInfo{
+ display:flex;justify-content:space-between;
+ padding:16px 0;border-bottom:1px solid #30435e;
+}
 </style>
 </head>
+
 <body>
-<div class="app">
+
 <header>
  <div class="logo">COSMO <span>EARN</span></div>
- <div class="avatar">🦊</div>
+ <button class="profileShortcut" onclick="showPage('profile')">
+  <div class="fox" id="headerFox">🦊</div>
+  <small>Profile</small>
+ </button>
 </header>
 
+<div class="container">
+
 <div class="league">
- <div><div class="label">YOUR LEAGUE</div><strong>🌌 COSMIC LEAGUE</strong></div>
- <div>⭐ <strong id="leaguePoints">0</strong></div>
+ <div>
+  <div class="muted">YOUR LEAGUE</div>
+  <strong class="cyan">🌌 COSMIC LEAGUE</strong>
+ </div>
+ <strong class="cyan" style="font-size:25px">⭐ <span id="leaguePoints">0</span></strong>
 </div>
 
-<main>
-<section class="page active" id="home">
- <div class="center">
-  <div class="label">TOTAL COSMO POINTS</div>
-  <div class="points" id="points">0</div>
-  <div class="fox">🦊</div>
-  <button class="tap" id="tapButton">⚡ TAP TO EARN</button>
+<!-- HOME -->
+<section id="home" class="page">
+ <h2>🏠 Home</h2>
+
+ <div class="card center">
+  <div class="muted">YOUR COSMO POINTS</div>
+  <div class="points">
+   <strong id="homePoints">0</strong>
+   <span class="muted">Total demo points</span>
+  </div>
+
+  <button class="tapButton" onclick="tapEarn()">🦊</button>
+  <h3>Tap to earn</h3>
+  <div class="muted">Energy: <span id="energyText">1000</span> / 1000</div>
+  <div class="energy"><div id="energyBar"></div></div>
+  <div class="muted">Total taps: <b id="tapCount">0</b></div>
  </div>
- <div class="energy">
-  <span>⚡ ENERGY</span><span id="energyText">1000 / 1000</span>
- </div>
- <div class="bar"><div class="fill" id="energyBar"></div></div>
- <div class="grid" style="margin-top:15px">
-  <div class="stat"><div class="label">TOTAL TAPS</div><strong id="tapCount">0</strong></div>
-  <div class="stat"><div class="label">TODAY'S TAPS</div><strong id="todayTaps">0</strong></div>
- </div>
- <div class="menu-grid">
-  <div class="menu-item" data-go="tasks"><span>🎯</span>Tasks</div>
-  <div class="menu-item" data-go="friends"><span>👥</span>Friends</div>
-  <div class="menu-item" data-go="rank"><span>🏆</span>Ranking</div>
-  <div class="menu-item" data-go="wallet"><span>👛</span>Wallet</div>
-  <div class="menu-item" data-go="boost"><span>🚀</span>Boost</div>
-  <div class="menu-item" data-go="games"><span>🎮</span>Games</div>
+
+ <div class="menuGrid">
+  <button onclick="showPage('tasks')">🎯<br>Tasks</button>
+  <button onclick="showPage('friends')">👥<br>Friends</button>
+  <button onclick="showPage('rank')">🏆<br>Rank</button>
+  <button onclick="showPage('wallet')">👛<br>Wallet</button>
+  <button onclick="showPage('withdraw')">💸<br>Withdraw</button>
+  <button onclick="showPage('boost')">⚡<br>Boost</button>
+  <button onclick="showPage('games')">🎮<br>Games</button>
  </div>
 </section>
 
-<section class="page" id="tasks">
+<!-- TASKS -->
+<section id="tasks" class="page hidden">
  <h2>🎯 Tasks</h2>
- <div class="card"><strong>Special Tasks</strong><p class="muted">Special activities and announcements will appear here.</p></div>
- <div class="card"><strong>In-game Tasks</strong><div id="taskList"></div></div>
- <div class="card"><strong>Partner Tasks</strong><p class="muted">Partner missions will be added here.</p></div>
- <div class="card"><strong>Friends Tasks</strong><p class="muted">Invite friends and explore upcoming rewards.</p></div>
+
+ <div class="card">
+  <h3>Special Tasks</h3>
+  <p class="muted">Special activities and announcements will appear here.</p>
+ </div>
+
+ <div class="card">
+  <h3>In-game Tasks</h3>
+
+  <div class="task">
+   <div>
+    <b>Daily Login</b>
+    <div class="muted">Open Cosmo Earn today</div>
+    <div class="cyan">+10 points</div>
+   </div>
+   <button id="dailyBtn" class="secondary" onclick="claimTask('daily')">Claim</button>
+  </div>
+
+  <div class="task">
+   <div>
+    <b>Tap 50 times</b>
+    <div class="muted">Reach 50 taps</div>
+    <div class="cyan">+25 points</div>
+   </div>
+   <button id="tap50Btn" class="secondary" onclick="claimTask('tap50')">Claim</button>
+  </div>
+
+  <div class="task">
+   <div>
+    <b>Tap 200 times</b>
+    <div class="muted">Reach 200 taps</div>
+    <div class="cyan">+100 points</div>
+   </div>
+   <button id="tap200Btn" class="secondary" onclick="claimTask('tap200')">Claim</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>Partner Tasks</h3>
+  <p class="muted">Partner missions will be added here.</p>
+ </div>
+
+ <div class="card">
+  <h3>Friends Tasks</h3>
+  <p class="muted">Verified referral rewards will be introduced later.</p>
+ </div>
 </section>
 
-<section class="page" id="friends">
+<!-- FRIENDS -->
+<section id="friends" class="page hidden">
  <h2>👥 Invite Friends</h2>
  <div class="card center">
-  <div style="font-size:48px">🦊</div>
+  <div style="font-size:75px">🦊</div>
   <h3>Bring your friends to Cosmo!</h3>
   <p class="muted">Share the official app link. Verified referral rewards will be introduced later.</p>
-  <input class="input" id="inviteLink" readonly>
-  <button class="primary" id="copyInvite">COPY INVITE LINK</button>
-  <div class="status" id="copyStatus">Your invite link is ready.</div>
+  <input id="inviteLink" readonly>
+  <button class="primary" onclick="copyInvite()">COPY INVITE LINK</button>
+  <div class="notice" id="copyStatus">Your invite link is ready.</div>
  </div>
 </section>
 
-<section class="page" id="rank">
+<!-- RANK -->
+<section id="rank" class="page hidden">
  <h2>🏆 Leaderboard</h2>
  <div class="card">
-  <div class="rank"><span>🥇 Cosmic Star</span><strong>25000</strong></div>
-  <div class="rank"><span>🥈 Moon Rider</span><strong>18500</strong></div>
-  <div class="rank"><span>🥉 Galaxy Fox</span><strong>12000</strong></div>
-  <div class="rank"><span>⭐ You</span><strong id="rankPoints">0</strong></div>
+  <div class="profileInfo"><span>🥇 Cosmic Star</span><b>25000</b></div>
+  <div class="profileInfo"><span>🥈 Moon Rider</span><b>18500</b></div>
+  <div class="profileInfo"><span>🥉 Galaxy Fox</span><b>12000</b></div>
+  <div class="profileInfo"><span>⭐ You</span><b id="rankPoints">0</b></div>
   <p class="muted">Sample rankings. Live player rankings will be connected later.</p>
  </div>
 </section>
 
-<section class="page" id="wallet">
+<!-- WALLET -->
+<section id="wallet" class="page hidden">
  <h2>👛 Wallet</h2>
- <div class="card center">
-  <div class="label">YOUR COSMO POINTS</div>
-  <div class="points" id="walletPoints">0</div>
-  <p class="muted">Your in-app points balance.</p>
+
+ <div class="card points">
+  <div class="muted">YOUR COSMO POINTS</div>
+  <strong id="walletPoints">0</strong>
+  <span class="muted">Your in-app points balance.</span>
  </div>
+
  <div class="card">
   <h3>Connect your wallet</h3>
-  <p class="muted">TON wallet connection will be integrated in the next development step.</p>
-  <button class="primary" id="connectWallet">🔗 CONNECT WALLET</button>
-  <div class="status" id="walletStatus">Wallet not connected.</div>
+  <p class="muted">TON wallet connection will be integrated in a future development step.</p>
+  <button class="primary" onclick="walletMessage()">🔗 CONNECT WALLET</button>
+  <div class="notice" id="walletStatus">TON Connect integration is not active yet.</div>
  </div>
+
  <div class="card">
   <h3>Verify Wallet</h3>
   <p class="muted">Wallet verification is coming soon. No TON payment is being collected.</p>
-  <button class="secondary" disabled>VERIFY WALLET · COMING SOON</button>
+  <button class="secondary" disabled style="width:100%;opacity:.6">VERIFY WALLET — COMING SOON</button>
  </div>
 </section>
 
-<section class="page" id="withdraw">
+<!-- WITHDRAW -->
+<section id="withdraw" class="page hidden">
  <h2>💸 Withdraw</h2>
  <div class="card">
-  <div class="label">AVAILABLE POINTS</div>
-  <div class="points" id="withdrawPoints">0</div>
+  <div class="muted">AVAILABLE POINTS</div>
+  <div style="font-size:60px;font-weight:bold;margin:15px 0" id="withdrawPoints">0</div>
   <p class="muted">Withdrawal service is not active yet.</p>
-  <input class="input" type="number" id="withdrawAmount" placeholder="Enter points amount">
-  <button class="primary" id="withdrawButton">WITHDRAW</button>
-  <div class="status" id="withdrawStatus">Withdrawal feature is coming soon. No payment request will be processed.</div>
+  <input type="number" id="withdrawAmount" placeholder="Enter points amount">
+  <button class="primary" onclick="withdrawMessage()">WITHDRAW</button>
+  <div class="notice" id="withdrawStatus">Withdrawal feature is coming soon. No payment request will be processed.</div>
  </div>
- <div class="card"><h3>Withdrawal History</h3><p class="muted">No withdrawal records yet.</p></div>
+
+ <div class="card">
+  <h3>Withdrawal History</h3>
+  <p class="muted">No withdrawal records yet.</p>
+ </div>
 </section>
 
-<section class="page" id="boost">
- <h2>🚀 Boost</h2>
- <div class="card"><h3>⚡ Welcome Pack</h3><p class="muted">Starter boost information will appear here.</p><button class="secondary" disabled>COMING SOON</button></div>
- <div class="card"><h3>🌟 Priority Boost</h3><p class="muted">Upgrade features are planned for a future release.</p><button class="secondary" disabled>COMING SOON</button></div>
- <div class="card"><h3>🌌 Maximum Boost</h3><p class="muted">More features will be announced on our official channels.</p><button class="secondary" disabled>COMING SOON</button></div>
-</section>
-
-<section class="page" id="games">
- <h2>🎮 Games</h2>
- <div class="card center"><div style="font-size:48px">🌌</div><h3>Cosmo Mini Games</h3><p class="muted">New mini games and challenges are under development.</p><button class="secondary" disabled>COMING SOON</button></div>
-</section>
-
-<section class="page" id="profile">
- <h2>👤 Profile</h2>
+<!-- BOOST -->
+<section id="boost" class="page hidden">
+ <h2>⚡ Boost</h2>
  <div class="card center">
-  <div class="fox" style="width:90px;height:90px;font-size:48px">🦊</div>
-  <h3 id="profileName">Cosmo Player</h3>
-  <p class="muted" id="profileId">Your account</p>
-  <div class="grid">
-   <div class="stat"><div class="label">POINTS</div><strong id="profilePoints">0</strong></div>
-   <div class="stat"><div class="label">TOTAL TAPS</div><strong id="profileTaps">0</strong></div>
-  </div>
-  <button class="secondary" id="resetButton">RESET PROGRESS</button>
+  <div style="font-size:65px">🚀</div>
+  <h3>Cosmo Boost</h3>
+  <p class="muted">Boost features are under development.</p>
+  <button class="secondary" disabled style="width:100%">COMING SOON</button>
  </div>
 </section>
-</main>
+
+<!-- GAMES -->
+<section id="games" class="page hidden">
+ <h2>🎮 Games</h2>
+ <div class="card center">
+  <div style="font-size:65px">🪐</div>
+  <h3>Cosmo Games</h3>
+  <p class="muted">New mini games will be added here.</p>
+  <button class="secondary" disabled style="width:100%">COMING SOON</button>
+ </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page hidden">
+ <h2>👤 Profile</h2>
+
+ <div class="card center">
+  <div class="avatar" id="profileAvatar">🦊</div>
+  <h3 id="profileName">Cosmo Player</h3>
+  <p class="muted" id="profileUsername">Telegram user</p>
+  <div class="notice">🌌 COSMIC LEAGUE</div>
+ </div>
+
+ <div class="card">
+  <h3>Account Information</h3>
+  <div class="profileInfo">
+   <span class="muted">Name</span><b id="infoName">Player</b>
+  </div>
+  <div class="profileInfo">
+   <span class="muted">Telegram ID</span><b id="infoId">Not available</b>
+  </div>
+  <div class="profileInfo">
+   <span class="muted">Total Points</span><b id="profilePoints">0</b>
+  </div>
+  <div class="profileInfo">
+   <span class="muted">Total Taps</span><b id="profileTaps">0</b>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>Settings</h3>
+  <p class="muted">Your demo progress is saved in this browser.</p>
+  <button class="secondary" style="width:100%" onclick="resetProgress()">RESET DEMO PROGRESS</button>
+ </div>
+</section>
+
 </div>
 
+<!-- BOTTOM NAVIGATION -->
 <nav class="nav">
- <button class="active" data-page="home"><span>🏠</span>Home</button>
- <button data-page="tasks"><span>🎯</span>Tasks</button>
- <button data-page="friends"><span>👥</span>Friends</button>
- <button data-page="rank"><span>🏆</span>Rank</button>
- <button data-page="wallet"><span>👛</span>Wallet</button>
- <button data-page="withdraw"><span>💸</span>Withdraw</button>
- <button data-page="boost"><span>🚀</span>Boost</button>
- <button data-page="games"><span>🎮</span>Games</button>
- <button data-page="profile"><span>👤</span>Profile</button>
+ <button class="active" data-page="home" onclick="showPage('home')"><span>🏠</span>Home</button>
+ <button data-page="tasks" onclick="showPage('tasks')"><span>🎯</span>Tasks</button>
+ <button data-page="friends" onclick="showPage('friends')"><span>👥</span>Friends</button>
+ <button data-page="rank" onclick="showPage('rank')"><span>🏆</span>Rank</button>
+ <button data-page="wallet" onclick="showPage('wallet')"><span>👛</span>Wallet</button>
+ <button data-page="withdraw" onclick="showPage('withdraw')"><span>💸</span>Withdraw</button>
 </nav>
 
 <script>
-(function(){
-"use strict";
-const tg=window.Telegram&&window.Telegram.WebApp;
-if(tg){tg.ready();tg.expand()}
-const MAX=1000,KEY="cosmo_earn_v1";
-function day(){return new Date().toISOString().slice(0,10)}
-function fresh(){return{points:0,energy:MAX,taps:0,today:0,date:day(),last:Date.now(),claimed:[]}}
-function load(){
- try{
-  const x=JSON.parse(localStorage.getItem(KEY));
-  if(!x)return fresh();
-  return{...fresh(),...x,points:Math.max(0,Number(x.points)||0),energy:Math.max(0,Math.min(MAX,Number(x.energy)||0)),taps:Math.max(0,Number(x.taps)||0),today:Math.max(0,Number(x.today)||0),claimed:Array.isArray(x.claimed)?x.claimed:[]}
- }catch(e){return fresh()}
+const tg = window.Telegram?.WebApp;
+if(tg){
+ tg.ready();
+ tg.expand();
 }
-let data=load();
-const $=id=>document.getElementById(id);
-function save(){data.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
-function restore(){
- const now=Date.now();
- data.energy=Math.min(MAX,data.energy+Math.floor(Math.max(0,now-data.last)/2000));
- data.last=now;
- if(data.date!==day()){data.date=day();data.today=0;data.claimed=[]}
- save();
+
+const STORAGE_KEY = "cosmo_earn_v1";
+
+let data = {
+ points:339,
+ energy:1000,
+ taps:0,
+ claimed:{}
+};
+
+try{
+ const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+ if(saved){
+  data = {...data,...saved};
+  data.claimed = saved.claimed || {};
+ }
+}catch(e){}
+
+function save(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+ updateUI();
 }
-function update(){
- const p=data.points.toLocaleString();
- ["points","walletPoints","withdrawPoints","rankPoints","profilePoints","leaguePoints"].forEach(id=>$(id).textContent=p);
- $("tapCount").textContent=data.taps.toLocaleString();
- $("todayTaps").textContent=data.today.toLocaleString();
- $("profileTaps").textContent=data.taps.toLocaleString();
- $("energyText").textContent=data.energy+" / "+MAX;
- $("energyBar").style.width=(data.energy/MAX*100)+"%";
- if(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user){
-  const u=tg.initDataUnsafe.user;
-  $("profileName").textContent=[u.first_name,u.last_name].filter(Boolean).join(" ")||"Cosmo Player";
-  $("profileId").textContent="Telegram account";
+
+function updateUI(){
+ const points = Number(data.points)||0;
+ const energy = Number(data.energy)||0;
+ const taps = Number(data.taps)||0;
+
+ document.getElementById("homePoints").textContent=points;
+ document.getElementById("leaguePoints").textContent=points;
+ document.getElementById("walletPoints").textContent=points;
+ document.getElementById("withdrawPoints").textContent=points;
+ document.getElementById("rankPoints").textContent=points;
+ document.getElementById("profilePoints").textContent=points;
+ document.getElementById("tapCount").textContent=taps;
+ document.getElementById("profileTaps").textContent=taps;
+ document.getElementById("energyText").textContent=energy;
+ document.getElementById("energyBar").style.width=(energy/10)+"%";
+
+ setTaskButton("daily","dailyBtn");
+ setTaskButton("tap50","tap50Btn");
+ setTaskButton("tap200","tap200Btn");
+}
+
+function setTaskButton(key,id){
+ const btn=document.getElementById(id);
+ if(data.claimed[key]){
+  btn.textContent="Claimed";
+  btn.disabled=true;
+  btn.style.opacity=".6";
+ }else{
+  btn.textContent="Claim";
+  btn.disabled=false;
+  btn.style.opacity="1";
  }
 }
-function show(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
- document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
- if(id==="tasks")renderTasks();
- update();
+
+function tapEarn(){
+ if(data.energy<=0){
+  alert("Energy finished! Please wait for recovery.");
+  return;
+ }
+ data.points++;
+ data.taps++;
+ data.energy--;
+ save();
 }
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.page)));
-document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.go)));
 
-$("tapButton").addEventListener("click",()=>{
- restore();if(data.energy<=0){update();return}
- data.points++;data.energy--;data.taps++;data.today++;
- save();update();
-});
+function claimTask(key){
+ if(data.claimed[key]){
+  return;
+ }
 
-const tasks=[
- {id:"login",name:"Daily Login",desc:"Open Cosmo Earn today",reward:10,ready:()=>true},
- {id:"tap50",name:"Tap 50 times",desc:"Reach 50 taps today",reward:25,ready:()=>data.today>=50},
- {id:"tap200",name:"Tap 200 times",desc:"Reach 200 taps today",reward:100,ready:()=>data.today>=200}
-];
-function renderTasks(){
- const list=$("taskList");list.innerHTML="";
- tasks.forEach(t=>{
-  const claimed=data.claimed.includes(t.id),ready=t.ready();
-  const box=document.createElement("div");box.className="task";
-  const row=document.createElement("div");row.className="task-row";
-  const info=document.createElement("div");
-  const name=document.createElement("div");name.className="task-name";name.textContent=t.name;
-  const desc=document.createElement("div");desc.className="muted";desc.textContent=t.desc;
-  const reward=document.createElement("div");reward.className="reward";reward.textContent="+"+t.reward+" points";
-  info.append(name,desc,reward);
-  const btn=document.createElement("button");btn.className="btn";btn.disabled=claimed||!ready;btn.textContent=claimed?"Claimed":ready?"Claim":"Locked";
-  btn.onclick=()=>{if(claimed||!t.ready())return;data.claimed.push(t.id);data.points+=t.reward;save();update();renderTasks()};
-  row.append(info,btn);box.append(row);list.append(box);
+ if(key==="tap50" && data.taps<50){
+  alert("Complete 50 taps first!");
+  return;
+ }
+
+ if(key==="tap200" && data.taps<200){
+  alert("Complete 200 taps first!");
+  return;
+ }
+
+ const rewards={daily:10,tap50:25,tap200:100};
+ data.points+=rewards[key];
+ data.claimed[key]=true;
+ save();
+}
+
+function showPage(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ const target=document.getElementById(page);
+ if(target) target.classList.remove("hidden");
+
+ document.querySelectorAll(".nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===page);
  });
+
+ updateUI();
+ window.scrollTo(0,0);
 }
-$("inviteLink").value=location.href;
-$("copyInvite").onclick=async()=>{
- try{await navigator.clipboard.writeText($("inviteLink").value);$("copyStatus").textContent="Invite link copied!"}
- catch(e){$("inviteLink").select();$("copyStatus").textContent="Select and copy the link manually."}
-};
-$("connectWallet").onclick=()=>{
- $("walletStatus").textContent="TON Connect integration is the next step. Wallet connection is not active yet.";
-};
-$("withdrawButton").onclick=()=>{
- const amount=Number($("withdrawAmount").value);
- $("withdrawStatus").textContent=amount>0?"Withdrawals are not active yet. No request was submitted.":"Please enter a valid amount.";
-};
-$("resetButton").onclick=()=>{
- if(confirm("Reset your points and progress?")){data=fresh();save();update();renderTasks();show("home")}
-};
-restore();update();renderTasks();
-setInterval(()=>{const old=data.energy;restore();if(old!==data.energy)update()},1000);
-})();
+
+function copyInvite(){
+ const input=document.getElementById("inviteLink");
+ input.select();
+ input.setSelectionRange(0,99999);
+
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(input.value).then(()=>{
+   document.getElementById("copyStatus").textContent="Invite link copied!";
+  }).catch(()=>fallbackCopy());
+ }else{
+  fallbackCopy();
+ }
+}
+
+function fallbackCopy(){
+ const input=document.getElementById("inviteLink");
+ try{
+  document.execCommand("copy");
+  document.getElementById("copyStatus").textContent="Invite link copied!";
+ }catch(e){
+  document.getElementById("copyStatus").textContent="Please copy the link manually.";
+ }
+}
+
+function walletMessage(){
+ document.getElementById("walletStatus").textContent=
+ "Wallet connection is not active yet. This is only a preview.";
+}
+
+function withdrawMessage(){
+ document.getElementById("withdrawStatus").textContent=
+ "Withdrawals are not active. No payment request has been sent.";
+}
+
+function resetProgress(){
+ if(confirm("Reset your demo progress?")){
+  data={
+   points:0,
+   energy:1000,
+   taps:0,
+   claimed:{}
+  };
+  save();
+  alert("Demo progress reset.");
+ }
+}
+
+// Telegram profile information
+function loadTelegramProfile(){
+ const user=tg?.initDataUnsafe?.user;
+
+ if(!user) return;
+
+ const name=[user.first_name,user.last_name].filter(Boolean).join(" ") || "Telegram Player";
+
+ document.getElementById("profileName").textContent=name;
+ document.getElementById("infoName").textContent=name;
+ document.getElementById("profileUsername").textContent=user.username ? "@"+user.username : "Telegram user";
+ document.getElementById("infoId").textContent=user.id || "Not available";
+
+ if(user.photo_url){
+  document.getElementById("profileAvatar").innerHTML=
+   '<img src="'+user.photo_url+'" alt="Profile photo">';
+  document.getElementById("headerFox").innerHTML=
+   '<img src="'+user.photo_url+'" style="width:100%;height:100%;object-fit:cover;border-radius:20px" alt="Profile">';
+ }
+}
+
+function regenerateInviteLink(){
+ const base=window.location.origin+window.location.pathname;
+ const user=tg?.initDataUnsafe?.user;
+ const suffix=user?.id ? "?ref="+encodeURIComponent(user.id) : "";
+ document.getElementById("inviteLink").value=base+suffix;
+}
+
+loadTelegramProfile();
+regenerateInviteLink();
+updateUI();
 </script>
+
 </body>
 </html>
-
